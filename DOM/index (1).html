@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice Completo de Matérias — Diário Oficial dos Municípios do Estado do Pará</title>
+    <style>
+        :root {
+            --bg: #eceef1;
+            --surface: #ffffff;
+            --surface-alt: #f6f7f9;
+            --text: #14171a;
+            --muted: #5a6068;
+            --border: #d6dade;
+            --accent: #1d3557;
+            --accent-soft: #eef2f7;
+            --highlight-bg: #14171a;
+            --highlight-text: #ffffff;
+            --highlight-gold: #f4c430;
+        }
+
+        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.65;
+        }
+
+        .ui-font {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        .folha {
+            box-sizing: border-box;
+            margin: 0 auto;
+            max-width: 960px;
+            padding: 20px 16px 56px;
+        }
+
+        .documento {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-sizing: border-box;
+            padding: 32px 32px 28px;
+            box-shadow: 0 2px 10px rgba(20, 23, 26, 0.04);
+        }
+
+        .cabecalho {
+            border-bottom: 2px solid var(--text);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            text-align: center;
+        }
+
+        .cabecalho .uf {
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            margin: 0 0 4px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .cabecalho h1 {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.3;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .cabecalho .orgao {
+            color: var(--muted);
+            font-size: 13.5px;
+            margin: 8px 0 0;
+        }
+
+        .barra-ferramentas {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .barra-ferramentas .busca-wrap {
+            flex: 1 1 280px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .barra-ferramentas input[type="search"],
+        .barra-ferramentas select {
+            box-sizing: border-box;
+            border: 1px solid #b9bfc6;
+            border-radius: 4px;
+            background: #fff;
+            color: var(--text);
+            padding: 8px 10px;
+            font-size: 13.5px;
+        }
+
+        .barra-ferramentas input[type="search"] {
+            width: 100%;
+        }
+
+        .filtros-grupo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .contador-resultados {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0 0 18px;
+        }
+
+        .resumo-indice {
+            margin-bottom: 28px;
+        }
+
+        .resumo-indice h2 {
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin: 0 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tabela-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        table.indice-tabela {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        table.indice-tabela th {
+            background: var(--surface-alt);
+            color: var(--text);
+            text-align: left;
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        table.indice-tabela td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e6eaed;
+            vertical-align: top;
+        }
+
+        table.indice-tabela tr:last-child td {
+            border-bottom: 0;
+        }
+
+        table.indice-tabela tr:hover td {
+            background: var(--accent-soft);
+        }
+
+        .codigo {
+            font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+            letter-spacing: 0.04em;
+            font-weight: 600;
+        }
+
+        a.link-materia {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a.link-materia:hover {
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 11.5px;
+            padding: 2px 7px;
+            border-radius: 3px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid #c9d6e8;
+            font-weight: 600;
+        }
+
+        .bloco-materia {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 22px 24px 18px;
+            margin-bottom: 24px;
+            background: #fff;
+        }
+
+        .bloco-materia.oculto {
+            display: none;
+        }
+
+        .bloco-topo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px 16px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .bloco-topo .origem-arquivo {
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        .materia {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .materia h5 {
+            font-size: 14.5px;
+            margin: 0 0 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            color: var(--text);
+        }
+
+        .materia p {
+            margin: 0 0 12px;
+            text-align: left;
+        }
+
+        .materia * {
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+
+        .verificacao {
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.55;
+            margin-top: 18px;
+            padding-top: 12px;
+        }
+
+        .verificacao dl {
+            display: grid;
+            gap: 4px 20px;
+            grid-template-columns: max-content 1fr;
+            margin: 0 0 8px;
+        }
+
+        .verificacao dd {
+            color: var(--text);
+            margin: 0;
+        }
+
+        .voltar-topo {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 12.5px;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .voltar-topo:hover {
+            text-decoration: underline;
+        }
+
+        footer.rodape-principal {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 2px solid var(--text);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .destaque-marcio {
+            background: var(--highlight-bg);
+            color: var(--highlight-text);
+            border-radius: 6px;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-left: 6px solid var(--highlight-gold);
+            box-shadow: 0 4px 12px rgba(20, 23, 26, 0.12);
+        }
+
+        .destaque-marcio .rotulo {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #d0d5dd;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .destaque-marcio .nome-destaque {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: var(--highlight-gold);
+            margin: 0;
+        }
+
+        .rodape-info {
+            font-size: 12.5px;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px 16px;
+        }
+
+        @media (max-width: 640px) {
+            .folha { padding: 10px 10px 40px; }
+            .documento { border-left: 0; border-right: 0; border-radius: 0; padding: 20px 14px; }
+            .bloco-materia { padding: 16px 14px; }
+            .destaque-marcio .nome-destaque { font-size: 19px; }
+        }
+
+        @media print {
+            @page { margin: 1.6cm 1.4cm; }
+            body { background: #fff; color: #000; }
+            .folha { max-width: none; padding: 0; }
+            .documento { border: 0; box-shadow: none; padding: 0; }
+            .barra-ferramentas, .voltar-topo { display: none; }
+            .bloco-materia { break-inside: avoid; border: 0; border-top: 1pt solid #000; border-radius: 0; padding: 12pt 0; }
+            .destaque-marcio { background: #fff; color: #000; border: 1.5pt solid #000; box-shadow: none; }
+            .destaque-marcio .nome-destaque { color: #000; }
+        }
+    </style>
+</head>
+<body id="topo">
+<div class="folha">
+    <main class="documento">
+        <header class="cabecalho">
+            <p class="uf ui-font">ESTADO DO PARÁ — CONSOLIDAÇÃO COMPLETA</p>
+            <h1>PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA</h1>
+            <p class="orgao ui-font">Diário Oficial dos Municípios do Estado do Pará • Edição 4142 • Publicação em 01/12/2026</p>
+        </header>
+
+        <section class="barra-ferramentas ui-font" aria-label="Filtros e busca das matérias">
+            <div class="busca-wrap">
+                <input type="search" id="campo-busca" placeholder="Buscar por código, portaria, servidor, processo, destino ou arquivo..." aria-label="Buscar matérias">
+            </div>
+            <div class="filtros-grupo">
+                <select id="filtro-tipo" aria-label="Filtrar por tipo de ato">
+                    <option value="">Todos os tipos</option>
+                    <option value="Diária">Diária</option>
+                    <option value="Suprimento de Fundo">Suprimento de Fundo</option>
+                    <option value="Exoneração">Exoneração</option>
+                </select>
+                <select id="filtro-orgao" aria-label="Filtrar por órgão">
+                    <option value="">Todos os órgãos</option>
+                    <option value="Secretaria Municipal de Saúde">Secretaria Municipal de Saúde</option>
+                    <option value="Controladoria Geral do Município">Controladoria Geral do Município</option>
+                </select>
+            </div>
+        </section>
+
+        <p class="contador-resultados ui-font" id="contador-resultados"></p>
+
+        <section class="resumo-indice" aria-label="Sumário das matérias">
+            <h2 class="ui-font">Sumário de Todos os Arquivos de Matéria</h2>
+            <div class="tabela-wrap ui-font">
+                <table class="indice-tabela">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Ato / Portaria</th>
+                            <th>Tipo</th>
+                            <th>Servidor / Interessado</th>
+                            <th>Destino / Data</th>
+                            <th>Arquivo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-sumario"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="lista-materias" aria-label="Conteúdo completo das matérias"></section>
+
+        <footer class="rodape-principal ui-font">
+            <div class="destaque-marcio" role="region" aria-label="Destaque do rodapé">
+                <div>
+                    <span class="rotulo">Responsável / Destaque</span>
+                    <p class="nome-destaque">MÁRCIO DOIDO</p>
+                </div>
+                <span class="badge" id="badge-total-arquivos"></span>
+            </div>
+            <div class="rodape-info">
+                <span>Consolidado com todos os arquivos de matéria presentes no diretório.</span>
+                <span>Fonte de referência: Diário Oficial dos Municípios do Estado do Pará (https://www.diariomunicipal.com.br/famep/)</span>
+            </div>
+        </footer>
+    </main>
+</div>
+
+<script>
+const MATERIAS = [
+  {
+    "id": "01D53CB5",
+    "filename": "materia-01D53CB5.html",
+    "portaria": "PORTARIA 2901/2026",
+    "titulo": "SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2901/2026",
+    "orgao": "Secretaria Municipal de Saúde",
+    "municipio": "PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA",
+    "uf": "ESTADO DO PARÁ",
+    "publicada_em": "01/12/2026",
+    "diario": "Diário Oficial dos Municípios do Estado do Pará",
+    "edicao": "4142",
+    "codigo": "01D53CB5",
+    "url_verificacao": "https://www.diariomunicipal.com.br/famep/",
+    "tipo": "Diária",
+    "servidor": "JEREMIAS SOARES DA ROCHA",
+    "destino": "REDENÇÃO/PA",
+    "data_ato": "17 de novembro de 2026",
+    "processo": "8043/2026",
+    "valor": "R$ 40,00 (1 diária)",
+    "html_conteudo": "<h5>SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2901/2026</h5><p style=\"text-align: justify\">A SECRETÁRIA MUNICIPAL DE SAÚDE de Conceição do Araguaia-PA, no uso de suas atribuições que lhe são conferidas pela Lei nº. 524, de 16 de janeiro de 1992.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">RESOLVE:</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 1º - Designar o servidor do Fundo Municipal de Saúde, o Sr. JEREMIAS SOARES DA ROCHA para deslocar-se à REDENÇÃO/PA, no dia 17 de novembro de 2026 e atribuir ao servidor 1 (Uma) diária no valor de R$ 40,00 (Quarenta Reais) na forma da legislação vigente.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Parágrafo Único. O referido servidor conduzirá paciente até REDENÇÃO/PA, conforme referenciado no processo nº 8043/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 2ª As diárias concedidas correrão por conta de verba especificada constante do Orçamento/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 3º - Ao final da referida viagem, o servidor deverá apresentar a comprovação da viagem e relatório das atividades à Coordenação de Recursos Humanos, no prazo máximo de 5 (cinco) dias úteis após o retorno, sob pena de não receberem novas diárias.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 4º Esta portaria entrará em vigor na data de sua publicação, revogadas as disposições em contrário.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Gabinete da Secretária Municipal de Saúde, 17 de novembro de 2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Cleidiane Silva de Paula</p><p style=\"text-align: justify\">Secretária Municipal de Saúde</p><div align=\"right\"><br><b>Publicado por:</b><br>Vanda Maria da Silva Santos Souza<br><b>Código Identificador:</b>01D53CB5</div>        </div>",
+    "html_verificacao": "<dl>\n                <dt>Publicada em</dt>\n                <dd>01/12/2026</dd>\n                <dt>Diário</dt>\n                <dd>Diário Oficial dos Municípios do Estado do Pará</dd>\n                                    <dt>Edição</dt>\n                    <dd>4142</dd>\n                                <dt>Código identificador</dt>\n                <dd class=\"codigo\">01D53CB5</dd>\n            </dl>\n            <p>\n                A autenticidade desta matéria pode ser conferida informando o código identificador em\n                <span class=\"url\">https://www.diariomunicipal.com.br/famep/</span>\n            </p>\n        </footer>"
+  },
+  {
+    "id": "0E2539E0",
+    "filename": "materia-0E2539E0.html",
+    "portaria": "PORTARIA 2954/2026",
+    "titulo": "SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2954/2026",
+    "orgao": "Secretaria Municipal de Saúde",
+    "municipio": "PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA",
+    "uf": "ESTADO DO PARÁ",
+    "publicada_em": "01/12/2026",
+    "diario": "Diário Oficial dos Municípios do Estado do Pará",
+    "edicao": "4142",
+    "codigo": "0E2539E0",
+    "url_verificacao": "https://www.diariomunicipal.com.br/famep/",
+    "tipo": "Diária",
+    "servidor": "ELDOMAR GREGORIO DE SOUSA",
+    "destino": "REDENÇÃO/PA",
+    "data_ato": "24 de novembro de 2026",
+    "processo": "8171/2026",
+    "valor": "R$ 40,00 (1 diária)",
+    "html_conteudo": "<h5>SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2954/2026</h5><p style=\"text-align: justify\">A SECRETÁRIA MUNICIPAL DE SAÚDE de Conceição do Araguaia-PA, no uso de suas atribuições que lhe são conferidas pela Lei nº. 524, de 16 de janeiro de 1992.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">RESOLVE:</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 1º - Designar o servidor do Fundo Municipal de Saúde, o Sr. ELDOMAR GREGORIO DE SOUSA para deslocar-se à REDENÇÃO/PA, no dia 24 de novembro de 2026 e atribuir ao servidor 1 (Uma) diária no valor de R$ 40,00 (Quarenta Reais) na forma da legislação vigente.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Parágrafo Único. O referido servidor conduzirá paciente até REDENÇÃO/PA, conforme referenciado no processo nº 8171/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 2ª As diárias concedidas correrão por conta de verba especificada constante do Orçamento/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 3º - Ao final da referida viagem, o servidor deverá apresentar a comprovação da viagem e relatório das atividades à Coordenação de Recursos Humanos, no prazo máximo de 5 (cinco) dias úteis após o retorno, sob pena de não receberem novas diárias.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 4º Esta portaria entrará em vigor na data de sua publicação, revogadas as disposições em contrário.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Gabinete da Secretária Municipal de Saúde, 24 de novembro de 2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Cleidiane Silva de Paula</p><p style=\"text-align: justify\">Secretária Municipal de Saúde</p><div align=\"right\"><br><b>Publicado por:</b><br>Vanda Maria da Silva Santos Souza<br><b>Código Identificador:</b>0E2539E0</div>        </div>",
+    "html_verificacao": "<dl>\n                <dt>Publicada em</dt>\n                <dd>01/12/2026</dd>\n                <dt>Diário</dt>\n                <dd>Diário Oficial dos Municípios do Estado do Pará</dd>\n                                    <dt>Edição</dt>\n                    <dd>4142</dd>\n                                <dt>Código identificador</dt>\n                <dd class=\"codigo\">0E2539E0</dd>\n            </dl>\n            <p>\n                A autenticidade desta matéria pode ser conferida informando o código identificador em\n                <span class=\"url\">https://www.diariomunicipal.com.br/famep/</span>\n            </p>\n        </footer>"
+  },
+  {
+    "id": "0F98FA93",
+    "filename": "materia-0F98FA93.html",
+    "portaria": "PORTARIA 2869/2026",
+    "titulo": "SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2869/2026",
+    "orgao": "Secretaria Municipal de Saúde",
+    "municipio": "PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA",
+    "uf": "ESTADO DO PARÁ",
+    "publicada_em": "01/12/2026",
+    "diario": "Diário Oficial dos Municípios do Estado do Pará",
+    "edicao": "4142",
+    "codigo": "0F98FA93",
+    "url_verificacao": "https://www.diariomunicipal.com.br/famep/",
+    "tipo": "Diária",
+    "servidor": "ELDOMAR GREGORIO DE SOUSA",
+    "destino": "REDENÇÃO/PA",
+    "data_ato": "13 de novembro de 2026",
+    "processo": "7999/2026",
+    "valor": "R$ 40,00 (1 diária)",
+    "html_conteudo": "<h5>SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2869/2026</h5><p style=\"text-align: justify\">A SECRETÁRIA MUNICIPAL DE SAÚDE de Conceição do Araguaia-PA, no uso de suas atribuições que lhe são conferidas pela Lei nº. 524, de 16 de janeiro de 1992.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">RESOLVE:</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 1º - Designar o servidor do Fundo Municipal de Saúde, o Sr. ELDOMAR GREGORIO DE SOUSA para deslocar-se à REDENÇÃO/PA, no dia 13 de novembro de 2026 e atribuir ao servidor 1 (Uma) diária no valor de R$ 40,00 (Quarenta Reais) na forma da legislação vigente.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Parágrafo Único. O referido servidor conduzirá paciente até REDENÇÃO/PA, conforme referenciado no processo nº 7999/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 2ª As diárias concedidas correrão por conta de verba especificada constante do Orçamento/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 3º - Ao final da referida viagem, o servidor deverá apresentar a comprovação da viagem e relatório das atividades à Coordenação de Recursos Humanos, no prazo máximo de 5 (cinco) dias úteis após o retorno, sob pena de não receberem novas diárias.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 4º Esta portaria entrará em vigor na data de sua publicação, revogadas as disposições em contrário.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Gabinete da Secretária Municipal de Saúde, 13 de novembro de 2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Cleidiane Silva de Paula</p><p style=\"text-align: justify\">Secretária Municipal de Saúde</p><div align=\"right\"><br><b>Publicado por:</b><br>Vanda Maria da Silva Santos Souza<br><b>Código Identificador:</b>0F98FA93</div>        </div>",
+    "html_verificacao": "<dl>\n                <dt>Publicada em</dt>\n                <dd>01/12/2026</dd>\n                <dt>Diário</dt>\n                <dd>Diário Oficial dos Municípios do Estado do Pará</dd>\n                                    <dt>Edição</dt>\n                    <dd>4142</dd>\n                                <dt>Código identificador</dt>\n                <dd class=\"codigo\">0F98FA93</dd>\n            </dl>\n            <p>\n                A autenticidade desta matéria pode ser conferida informando o código identificador em\n                <span class=\"url\">https://www.diariomunicipal.com.br/famep/</span>\n            </p>\n        </footer>"
+  },
+  {
+    "id": "1B050373",
+    "filename": "materia-1B050373.html",
+    "portaria": "PORTARIA Nº 0359/2026, DE 27 DE NOVEMBRO DE 2026",
+    "titulo": "CONTROLADORIA GERAL DO MUNICÍPIO - PORTARIA Nº 0359/2026, DE 27 DE NOVEMBRO DE 2026",
+    "orgao": "Controladoria Geral do Município",
+    "municipio": "PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA",
+    "uf": "ESTADO DO PARÁ",
+    "publicada_em": "01/12/2026",
+    "diario": "Diário Oficial dos Municípios do Estado do Pará",
+    "edicao": "4142",
+    "codigo": "1B050373",
+    "url_verificacao": "https://www.diariomunicipal.com.br/famep/",
+    "tipo": "Exoneração",
+    "servidor": "CLEONICE CARVALHO LEITE",
+    "destino": "—",
+    "data_ato": "27 de novembro de 2026",
+    "processo": "—",
+    "valor": "—",
+    "html_conteudo": "<h5>CONTROLADORIA GERAL DO MUNICÍPIO - PORTARIA Nº 0359/2026, DE 27 DE NOVEMBRO DE 2026</h5><p style=\"text-align: justify\"><strong>A PREFEITA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA – PARÁ</strong>, usando de suas atribuições legais;</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">RESOLVE:</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 1º - Exonerar, do cargo de provimento comissionado de Chefe da Divisão de Atendimento ao Consumidor PROCON (Nível II), com lotação junto à Secretaria Municipal de Agricultura, Indústria e Comércio, a sra. <strong>CLEONICE CARVALHO LEITE</strong>.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 2º - Esta Portaria entra em vigor na data de sua publicação, produzindo efeitos a partir do dia 30 de novembro de 2026, revogadas as disposições em contrário.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Gabinete da Prefeita, em 27 de novembro de 2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\"><strong>ELIDA ELENA MOREIRA</strong></p><p style=\"text-align: justify\">Prefeita Municipal</p><div align=\"right\"><br><b>Publicado por:</b><br>Marileusa Miranda Costa<br><b>Código Identificador:</b>1B050373</div>        </div>",
+    "html_verificacao": "<dl>\n                <dt>Publicada em</dt>\n                <dd>01/12/2026</dd>\n                <dt>Diário</dt>\n                <dd>Diário Oficial dos Municípios do Estado do Pará</dd>\n                                    <dt>Edição</dt>\n                    <dd>4142</dd>\n                                <dt>Código identificador</dt>\n                <dd class=\"codigo\">1B050373</dd>\n            </dl>\n            <p>\n                A autenticidade desta matéria pode ser conferida informando o código identificador em\n                <span class=\"url\">https://www.diariomunicipal.com.br/famep/</span>\n            </p>\n        </footer>"
+  },
+  {
+    "id": "1BE99C34",
+    "filename": "materia-1BE99C34.html",
+    "portaria": "PORTARIA 2965/2026",
+    "titulo": "SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2965/2026",
+    "orgao": "Secretaria Municipal de Saúde",
+    "municipio": "PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA",
+    "uf": "ESTADO DO PARÁ",
+    "publicada_em": "01/12/2026",
+    "diario": "Diário Oficial dos Municípios do Estado do Pará",
+    "edicao": "4142",
+    "codigo": "1BE99C34",
+    "url_verificacao": "https://www.diariomunicipal.com.br/famep/",
+    "tipo": "Diária",
+    "servidor": "ADÃO GELSON M. QUEIROZ",
+    "destino": "REDENÇÃO/PA",
+    "data_ato": "25 de novembro de 2026",
+    "processo": "8192/2026",
+    "valor": "R$ 40,00 (1 diária)",
+    "html_conteudo": "<h5>SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2965/2026</h5><p style=\"text-align: justify\">A SECRETÁRIA MUNICIPAL DE SAÚDE de Conceição do Araguaia - PA, no uso de suas atribuições que lhe são conferidas pela Lei nº 524, de 16 de janeiro de 1992.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">RESOLVE:</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 1º - Designar o servidor do Fundo Municipal de Saúde, Sr. ADÃO GELSON M. QUEIROZ para deslocar-se a REDENÇÃO/PA, no dia 25 de novembro de 2026 e atribuir ao servidor 1 (Uma) diária no valor de R$ 40,00 (Quarenta Reais), na forma da legislação vigente.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Parágrafo Único. O referido servidor conduzirá paciente até REDENÇÃO/PA, conforme referenciado no processo nº 8192/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 2º As diárias concedidas correrão por conta de verba especificada constante do Orçamento/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 3º - Ao final da referida viagem, o servidor deverá apresentar a comprovação da viagem e relatório das atividades à Divisão de Recursos Humanos do Município, no prazo máximo de 5 (cinco) dias úteis após o retorno, sob pena de não receberem novas diárias.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 4º Dê-se ciência, publique-se e cumpra-se.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Gabinete da Secretária Municipal de Saúde, 25 de novembro de 2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Cleidiane Silva de Paula</p><p style=\"text-align: justify\">Secretária Municipal de Saúde</p><div align=\"right\"><br><b>Publicado por:</b><br>Vanda Maria da Silva Santos Souza<br><b>Código Identificador:</b>1BE99C34</div>        </div>",
+    "html_verificacao": "<dl>\n                <dt>Publicada em</dt>\n                <dd>01/12/2026</dd>\n                <dt>Diário</dt>\n                <dd>Diário Oficial dos Municípios do Estado do Pará</dd>\n                                    <dt>Edição</dt>\n                    <dd>4142</dd>\n                                <dt>Código identificador</dt>\n                <dd class=\"codigo\">1BE99C34</dd>\n            </dl>\n            <p>\n                A autenticidade desta matéria pode ser conferida informando o código identificador em\n                <span class=\"url\">https://www.diariomunicipal.com.br/famep/</span>\n            </p>\n        </footer>"
+  },
+  {
+    "id": "1C178737",
+    "filename": "materia-1C178737.html",
+    "portaria": "PORTARIA 2907/2026",
+    "titulo": "SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2907/2026",
+    "orgao": "Secretaria Municipal de Saúde",
+    "municipio": "PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA",
+    "uf": "ESTADO DO PARÁ",
+    "publicada_em": "01/12/2026",
+    "diario": "Diário Oficial dos Municípios do Estado do Pará",
+    "edicao": "4142",
+    "codigo": "1C178737",
+    "url_verificacao": "https://www.diariomunicipal.com.br/famep/",
+    "tipo": "Suprimento de Fundo",
+    "servidor": "JOSÉ RIBAMAR DIAS BRITO",
+    "destino": "ARAGUAINA/TO",
+    "data_ato": "18 de novembro de 2026",
+    "processo": "8064/2026",
+    "valor": "R$ 150,00",
+    "html_conteudo": "<h5>SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2907/2026</h5><p style=\"text-align: justify\">A SECRETÁRIA MUNICIPAL DE SAÚDE de Conceição do Araguaia - PA, no uso de suas atribuições que lhe são conferidas pela Lei nº 524, de 16 de janeiro de 1992.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">RESOLVE:</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 1º Conceder Suprimento de Fundo ao Servidor Sr. JOSÉ RIBAMAR DIAS BRITO para custear despesas durante viagem a ARAGUAINA/TO. O referido servidor conduzirá paciente na data 18 de novembro de 2026, conforme referenciado no processo nº 8064/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Parágrafo único. A referida quantia cobrirá despesas em razão de viagem a ARAGUAINA/TO, a serviço desta municipalidade.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">3120- Material de Consumo.......................... R$ 150,00</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 2º Determinar o prazo de 05 (cinco) dias após o recesso para prestação de contas, devendo o saldo remanescente ser recolhido à tesouraria.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Dê-se ciência, publique-se e cumpra-se.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Gabinete da Secretária Municipal de Saúde, em 18 de novembro de 2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Cleidiane Silva de Paula</p><p style=\"text-align: justify\">Secretária Municipal de Saúde</p><div align=\"right\"><br><b>Publicado por:</b><br>Vanda Maria da Silva Santos Souza<br><b>Código Identificador:</b>1C178737</div>        </div>",
+    "html_verificacao": "<dl>\n                <dt>Publicada em</dt>\n                <dd>01/12/2026</dd>\n                <dt>Diário</dt>\n                <dd>Diário Oficial dos Municípios do Estado do Pará</dd>\n                                    <dt>Edição</dt>\n                    <dd>4142</dd>\n                                <dt>Código identificador</dt>\n                <dd class=\"codigo\">1C178737</dd>\n            </dl>\n            <p>\n                A autenticidade desta matéria pode ser conferida informando o código identificador em\n                <span class=\"url\">https://www.diariomunicipal.com.br/famep/</span>\n            </p>\n        </footer>"
+  },
+  {
+    "id": "1FD6CCAD",
+    "filename": "materia-1FD6CCAD.html",
+    "portaria": "PORTARIA 2979/2026",
+    "titulo": "SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2979/2026",
+    "orgao": "Secretaria Municipal de Saúde",
+    "municipio": "PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA",
+    "uf": "ESTADO DO PARÁ",
+    "publicada_em": "01/12/2026",
+    "diario": "Diário Oficial dos Municípios do Estado do Pará",
+    "edicao": "4142",
+    "codigo": "1FD6CCAD",
+    "url_verificacao": "https://www.diariomunicipal.com.br/famep/",
+    "tipo": "Diária",
+    "servidor": "CIDCLEY COSTA FEITOSA",
+    "destino": "REDENÇÃO/PA",
+    "data_ato": "27 de novembro de 2026",
+    "processo": "8242/2026",
+    "valor": "R$ 40,00 (1 diária)",
+    "html_conteudo": "<h5>SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2979/2026</h5><p style=\"text-align: justify\">A SECRETÁRIA MUNICIPAL DE SAÚDE de Conceição do Araguaia - PA, no uso de suas atribuições que lhe são conferidas pela Lei nº 524, de 16 de janeiro de 1992.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">RESOLVE:</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 1º - Designar o servidor do Fundo Municipal de Saúde, Sr. CIDCLEY COSTA FEITOSA para deslocar-se a REDENÇÃO/PA, no dia 27 de novembro de 2026, atribuindo ao servidor 1 diária no valor de R$ 40,00 (Quarenta Reais), na forma da legislação vigente.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Parágrafo Único. O referido servidor conduzirá paciente até REDENÇÃO/PA, conforme referenciado no processo n° 8242/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 2ª As diárias concedidas correrão por conta de verba especificada constante do Orçamento/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 3º - Ao final da referida viagem, o servidor deverá apresentar a comprovação da viagem e relatório das atividades à Coordenação de Recursos Humanos, no prazo máximo de 5 (cinco) dias úteis após o retorno, sob pena de não receberem novas diárias.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 4º - Esta portaria entrará em vigor na data de sua publicação, revogadas as disposições em contrário.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Gabinete da Secretária Municipal de Saúde, em 27 de novembro de 2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Cleidiane Silva de Paula</p><p style=\"text-align: justify\">Secretária Municipal de Saúde</p><div align=\"right\"><br><b>Publicado por:</b><br>Vanda Maria da Silva Santos Souza<br><b>Código Identificador:</b>1FD6CCAD</div>        </div>",
+    "html_verificacao": "<dl>\n                <dt>Publicada em</dt>\n                <dd>01/12/2026</dd>\n                <dt>Diário</dt>\n                <dd>Diário Oficial dos Municípios do Estado do Pará</dd>\n                                    <dt>Edição</dt>\n                    <dd>4142</dd>\n                                <dt>Código identificador</dt>\n                <dd class=\"codigo\">1FD6CCAD</dd>\n            </dl>\n            <p>\n                A autenticidade desta matéria pode ser conferida informando o código identificador em\n                <span class=\"url\">https://www.diariomunicipal.com.br/famep/</span>\n            </p>\n        </footer>"
+  },
+  {
+    "id": "2C85D6FC",
+    "filename": "materia-2C85D6FC.html",
+    "portaria": "PORTARIA 2984/2026",
+    "titulo": "SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2984/2026",
+    "orgao": "Secretaria Municipal de Saúde",
+    "municipio": "PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA",
+    "uf": "ESTADO DO PARÁ",
+    "publicada_em": "01/12/2026",
+    "diario": "Diário Oficial dos Municípios do Estado do Pará",
+    "edicao": "4142",
+    "codigo": "2C85D6FC",
+    "url_verificacao": "https://www.diariomunicipal.com.br/famep/",
+    "tipo": "Diária",
+    "servidor": "AMADEU MOREIRA COELHO",
+    "destino": "REDENÇÃO/PA",
+    "data_ato": "27 de novembro de 2026",
+    "processo": "8247/2026",
+    "valor": "R$ 40,00 (1 diária)",
+    "html_conteudo": "<h5>SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2984/2026</h5><p style=\"text-align: justify\">A SECRETÁRIA MUNICIPAL DE SAÚDE de Conceição do Araguaia - PA, no uso de suas atribuições que lhe são conferidas pela Lei nº 524, de 16 de janeiro de 1992.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">RESOLVE:</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 1º - Designar o servidor do Fundo Municipal de Saúde, Sr. AMADEU MOREIRA COELHO deslocar-se a REDENÇÃO/PA, no dia 27 de novembro de 2026, e atribuir ao servidor 1 (Uma) diária no valor de R$ 40,00 (Quarenta Reais) cada, conforme lei vigente.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Parágrafo Único. O referido servidor conduzirá paciente até REDENÇÃO/PA, conforme referenciado no processo nº 8247/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 2º - As diárias concedidas correrão por conta de verba especificada constante do Orçamento/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 3º - Ao final da referida viagem, o servidor deverá apresentar a comprovação da viagem e relatório das atividades à Coordenação de Recursos Humanos, no prazo máximo de 5 (cinco) dias úteis após o retorno, sob pena de não receberem novas diárias.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 4º - Esta portaria entrará em vigor na data de sua publicação, revogadas as disposições em contrário.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Gabinete da Secretária Municipal de Saúde, em 27 de novembro de 2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Cleidiane Silva de Paula</p><p style=\"text-align: justify\">Secretária Municipal de Saúde</p><div align=\"right\"><br><b>Publicado por:</b><br>Vanda Maria da Silva Santos Souza<br><b>Código Identificador:</b>2C85D6FC</div>        </div>",
+    "html_verificacao": "<dl>\n                <dt>Publicada em</dt>\n                <dd>01/12/2026</dd>\n                <dt>Diário</dt>\n                <dd>Diário Oficial dos Municípios do Estado do Pará</dd>\n                                    <dt>Edição</dt>\n                    <dd>4142</dd>\n                                <dt>Código identificador</dt>\n                <dd class=\"codigo\">2C85D6FC</dd>\n            </dl>\n            <p>\n                A autenticidade desta matéria pode ser conferida informando o código identificador em\n                <span class=\"url\">https://www.diariomunicipal.com.br/famep/</span>\n            </p>\n        </footer>"
+  },
+  {
+    "id": "3B17BC69",
+    "filename": "materia-3B17BC69.html",
+    "portaria": "PORTARIA 2903/2026",
+    "titulo": "SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2903/2026",
+    "orgao": "Secretaria Municipal de Saúde",
+    "municipio": "PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA",
+    "uf": "ESTADO DO PARÁ",
+    "publicada_em": "01/12/2026",
+    "diario": "Diário Oficial dos Municípios do Estado do Pará",
+    "edicao": "4142",
+    "codigo": "3B17BC69",
+    "url_verificacao": "https://www.diariomunicipal.com.br/famep/",
+    "tipo": "Suprimento de Fundo",
+    "servidor": "CIDCLEY COSTA FEITOSA",
+    "destino": "OURILANDIA",
+    "data_ato": "—",
+    "processo": "8108/2026",
+    "valor": "R$ 200,00",
+    "html_conteudo": "<h5>SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2903/2026</h5><p style=\"text-align: justify\">A SECRETÁRIA MUNICIPAL DE SAÚDE de Conceição do Araguaia - PA, no uso de suas atribuições que lhe são conferidas pela Lei nº 524, de 16 de janeiro de 1992.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">RESOLVE:</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 1º Conceder Complementação de Suprimento de Fundo ao Servidor Sr. CIDCLEY COSTA FEITOSA para custear despesas durante viagem OURILANDIA NO NORTE/PA. O referido servidor buscará paciente no período de 17 a 18 de novembro de 2026, conforme referenciado no processo nº 8108/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Parágrafo único. A referida quantia cobrirá despesas em razão de viagem a OURILANDIA DO NORTE/PA, a serviço desta municipalidade.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">3120- Material de Consumo.......................... R$ 200,00</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 2º Determinar o prazo de 05 (cinco) dias após o recesso para prestação de contas, devendo o saldo remanescente ser recolhido à tesouraria.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Dê-se ciência, publique-se e cumpra-se.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Gabinete da Secretária Municipal de Saúde, em 17 de novembro de 2026</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Cleidiane Silva de Paula</p><p style=\"text-align: justify\">Secretária Municipal de Saúde</p><div align=\"right\"><br><b>Publicado por:</b><br>Vanda Maria da Silva Santos Souza<br><b>Código Identificador:</b>3B17BC69</div>        </div>",
+    "html_verificacao": "<dl>\n                <dt>Publicada em</dt>\n                <dd>01/12/2026</dd>\n                <dt>Diário</dt>\n                <dd>Diário Oficial dos Municípios do Estado do Pará</dd>\n                                    <dt>Edição</dt>\n                    <dd>4142</dd>\n                                <dt>Código identificador</dt>\n                <dd class=\"codigo\">3B17BC69</dd>\n            </dl>\n            <p>\n                A autenticidade desta matéria pode ser conferida informando o código identificador em\n                <span class=\"url\">https://www.diariomunicipal.com.br/famep/</span>\n            </p>\n        </footer>"
+  },
+  {
+    "id": "3C1E2237",
+    "filename": "materia-3C1E2237.html",
+    "portaria": "PORTARIA 2934/2026",
+    "titulo": "SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2934/2026",
+    "orgao": "Secretaria Municipal de Saúde",
+    "municipio": "PREFEITURA MUNICIPAL DE CONCEIÇÃO DO ARAGUAIA",
+    "uf": "ESTADO DO PARÁ",
+    "publicada_em": "01/12/2026",
+    "diario": "Diário Oficial dos Municípios do Estado do Pará",
+    "edicao": "4142",
+    "codigo": "3C1E2237",
+    "url_verificacao": "https://www.diariomunicipal.com.br/famep/",
+    "tipo": "Diária",
+    "servidor": "CIDCLEY COSTA FEITOSA",
+    "destino": "OURILANDIA",
+    "data_ato": "—",
+    "processo": "8162/2026",
+    "valor": "R$ 260,000 (1 diária)",
+    "html_conteudo": "<h5>SECRETARIA MUNICIPAL DE SAÚDE - PORTARIA 2934/2026</h5><p style=\"text-align: justify\">A SECRETÁRIA MUNICIPAL DE SAÚDE de Conceição do Araguaia - PA, no uso de suas atribuições que lhe são conferidas pela Lei nº 524, de 16 de janeiro de 1992.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">RESOLVE:</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 1º - Designar o servidor do Fundo Municipal de Saúde, Sr. CIDCLEY COSTA FEITOSA para deslocar-se a OURILANDIA DO NORTE/PA, no período de 21 a 22 de novembro de 2026, atribuindo ao servidor 1 diária no valor de R$ 260,000 (Duzentos e Sessenta Reais), na forma da legislação vigente.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Parágrafo Único. O referido servidor buscará paciente em OURILANDIA DO NORTE/PA, conforme referenciado no processo n° 8162/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 2ª As diárias concedidas correrão por conta de verba especificada constante do Orçamento/2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 3º - Ao final da referida viagem, o servidor deverá apresentar a comprovação da viagem e relatório das atividades à Coordenação de Recursos Humanos, no prazo máximo de 5 (cinco) dias úteis após o retorno, sob pena de não receberem novas diárias.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Art. 4º - Esta portaria entrará em vigor na data de sua publicação, revogadas as disposições em contrário.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Gabinete da Secretária Municipal de Saúde, em 19 de novembro de 2026.</p><p style=\"text-align: justify\"> </p><p style=\"text-align: justify\">Cleidiane Silva de Paula</p><p style=\"text-align: justify\">Secretária Municipal de Saúde</p><div align=\"right\"><br><b>Publicado por:</b><br>Vanda Maria da Silva Santos Souza<br><b>Código Identificador:</b>3C1E2237</div>        </div>",
+    "html_verificacao": "<dl>\n                <dt>Publicada em</dt>\n                <dd>01/12/2026</dd>\n                <dt>Diário</dt>\n                <dd>Diário Oficial dos Municípios do Estado do Pará</dd>\n                                    <dt>Edição</dt>\n                    <dd>4142</dd>\n                                <dt>Código identificador</dt>\n                <dd class=\"codigo\">3C1E2237</dd>\n            </dl>\n            <p>\n                A autenticidade desta matéria pode ser conferida informando o código identificador em\n                <span class=\"url\">https://www.diariomunicipal.com.br/famep/</span>\n            </p>\n        </footer>"
+  }
+];
+
+(function renderizarIndex() {
+    const corpoSumario = document.getElementById("corpo-sumario");
+    const listaMaterias = document.getElementById("lista-materias");
+    const campoBusca = document.getElementById("campo-busca");
+    const filtroTipo = document.getElementById("filtro-tipo");
+    const filtroOrgao = document.getElementById("filtro-orgao");
+    const contador = document.getElementById("contador-resultados");
+    const badgeTotal = document.getElementById("badge-total-arquivos");
+
+    if (badgeTotal) {
+        badgeTotal.textContent = `${MATERIAS.length} arquivos reunidos no index.html`;
+    }
+
+    function montarUI() {
+        corpoSumario.innerHTML = "";
+        listaMaterias.innerHTML = "";
+
+        MATERIAS.forEach((m) => {
+            const tr = document.createElement("tr");
+            tr.dataset.id = m.id;
+            tr.innerHTML = `
+                <td class="codigo"><a class="link-materia" href="#materia-${m.id}">${m.codigo}</a></td>
+                <td><a class="link-materia" href="#materia-${m.id}">${m.portaria}</a></td>
+                <td><span class="badge">${m.tipo}</span></td>
+                <td>${m.servidor}</td>
+                <td>${m.destino !== "—" ? m.destino + " — " : ""}${m.data_ato}</td>
+                <td class="codigo">${m.filename}</td>
+            `;
+            corpoSumario.appendChild(tr);
+
+            const article = document.createElement("article");
+            article.className = "bloco-materia";
+            article.id = `materia-${m.id}`;
+            article.dataset.id = m.id;
+
+            const verificacaoHtml = m.html_verificacao
+                ? `<footer class="verificacao ui-font">${m.html_verificacao}</footer>`
+                : `<footer class="verificacao ui-font">
+                    <dl>
+                        <dt>Publicada em</dt>
+                        <dd>${m.publicada_em}</dd>
+                        <dt>Diário</dt>
+                        <dd>${m.diario}</dd>
+                        <dt>Edição</dt>
+                        <dd>${m.edicao}</dd>
+                        <dt>Código identificador</dt>
+                        <dd class="codigo">${m.codigo}</dd>
+                    </dl>
+                    <p>A autenticidade desta matéria pode ser conferida informando o código identificador em <span class="url">${m.url_verificacao}</span></p>
+                </footer>`;
+
+            article.innerHTML = `
+                <div class="bloco-topo ui-font">
+                    <div>
+                        <span class="badge">${m.orgao}</span>
+                        <span class="codigo" style="margin-left:8px;">ID: ${m.codigo}</span>
+                    </div>
+                    <span class="origem-arquivo">Arquivo: <strong class="codigo">${m.filename}</strong></span>
+                </div>
+                <div class="materia">
+                    ${m.html_conteudo}
+                </div>
+                ${verificacaoHtml}
+                <a class="voltar-topo ui-font" href="#topo">↑ Voltar ao topo</a>
+            `;
+            listaMaterias.appendChild(article);
+        });
+
+        aplicarFiltros();
+    }
+
+    function aplicarFiltros() {
+        const termo = (campoBusca.value || "").trim().toLowerCase();
+        const tipoSel = filtroTipo.value;
+        const orgaoSel = filtroOrgao.value;
+
+        let visiveis = 0;
+
+        MATERIAS.forEach((m) => {
+            const textoBase = [
+                m.id, m.filename, m.portaria, m.titulo, m.orgao,
+                m.tipo, m.servidor, m.destino, m.data_ato, m.processo, m.valor
+            ].join(" ").toLowerCase();
+
+            const matchBusca = !termo || textoBase.includes(termo);
+            const matchTipo = !tipoSel || m.tipo === tipoSel;
+            const matchOrgao = !orgaoSel || m.orgao === orgaoSel;
+            const mostrar = matchBusca && matchTipo && matchOrgao;
+
+            if (mostrar) visiveis += 1;
+
+            const bloco = document.getElementById(`materia-${m.id}`);
+            const linha = corpoSumario.querySelector(`tr[data-id="${m.id}"]`);
+
+            if (bloco) bloco.classList.toggle("oculto", !mostrar);
+            if (linha) linha.style.display = mostrar ? "" : "none";
+        });
+
+        contador.textContent = `Exibindo ${visiveis} de ${MATERIAS.length} matérias.`;
+    }
+
+    campoBusca.addEventListener("input", aplicarFiltros);
+    filtroTipo.addEventListener("change", aplicarFiltros);
+    filtroOrgao.addEventListener("change", aplicarFiltros);
+
+    montarUI();
+})();
+</script>
+</body>
+</html>
